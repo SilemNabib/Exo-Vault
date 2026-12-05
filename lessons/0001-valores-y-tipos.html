@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lección 1: Valores y tipos</title><link rel="stylesheet" href="../assets/course.css">
+<h1>Lección 1: Todo valor tiene un tipo</h1>
+<p class="muted">Misión: entregar proyectos web como freelance con TypeScript. Esta lección es el cimiento: sin entender tipos, TS no tiene sentido.</p>
+<h2>Idea</h2>
+<p>Un programa manipula <em>valores</em>. Cada valor es de un <em>tipo</em>: un número (<code>42</code>), un texto (<code>"hola"</code>) o un sí/no (<code>true</code>). TypeScript te deja <strong>declarar</strong> el tipo y te avisa del error <em>antes</em> de ejecutar:</p>
+<pre>let precio: number = 100;
+precio = "cien";   // ✗ Error: Type 'string' is not assignable to type 'number'</pre>
+<p>Esto es lo que vende TS a un cliente: menos errores en producción. Pruébalo tú: abre el <a href="https://www.typescriptlang.org/play">TypeScript Playground</a>, pega el código y mira el subrayado rojo.</p>
+<h2>Practica (recuerda, no adivines)</h2>
+<p>1. ¿Qué tipo tiene <code>"42"</code> (con comillas)?</p>
+<div class="quiz" data-correct="2" data-why="Con comillas es texto, aunque parezca número."><button>number (número)</button><button>boolean (lógico)</button><button>string (texto)</button></div>
+<p>2. ¿Qué línea provoca error de tipos en TS?</p>
+<div class="quiz" data-correct="0" data-why="Un boolean no cabe en una variable declarada como number."><button>let n: number = true;</button><button>let n: number = 7;</button><button>let n: number = -3;</button></div>
+<p>3. ¿Cuándo avisa TypeScript del error?</p>
+<div class="quiz" data-correct="1" data-why="TS revisa al escribir/compilar, antes de que el usuario lo sufra."><button>al ejecutarse en cliente</button><button>antes de ejecutar el código</button><button>nunca avisa del error</button></div>
+<h2>Lee a continuación</h2>
+<p>Fuente primaria: <a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">TypeScript Handbook: The Basics</a>. Para el JS que hay debajo: <a href="https://javascript.info/variables">javascript.info: Variables</a>.</p>
+<p class="muted">¿Algo no está claro? Pregúntale a tu profesor (el agente) sin reparo: es su trabajo.</p>
+<script src="../assets/quiz.js"></script></html>

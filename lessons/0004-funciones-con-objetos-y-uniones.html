@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lección 4: funciones con objetos y uniones</title><link rel="stylesheet" href="../assets/course.css">
+<h1>Lección 4: Funciones que trabajan con tus datos</h1>
+<p class="muted">Misión: entregar webs a clientes. Una web real recibe un pedido, lo calcula y muestra su estado. Antes: <a href="0003-objetos-arrays-y-tipos-propios.html">Lección 3</a>. Resumen: <a href="../reference/objetos-y-tipos.html">referencia</a>.</p>
+
+<h2>Funciones con objetos</h2>
+<p>El tipo que creaste sirve como parámetro y como resultado.</p>
+<pre>type Producto = { nombre: string; precio: number };
+
+function total(items: Producto[]): number {
+  return items.reduce((suma, p) =&gt; suma + p.precio, 0);
+}
+function masBarato(items: Producto[]): Producto | undefined {
+  return items.find(p =&gt; p.precio &lt; 15);
+}</pre>
+<p><code>reduce</code> acumula una lista en un solo valor; <code>find</code> devuelve el primero que cumple, o <code>undefined</code> si ninguno (<a href="https://javascript.info/array-methods">javascript.info</a>).</p>
+
+<h2>Uniones: "esto o aquello"</h2>
+<p>Con <code>|</code> dices que un valor puede ser uno de varios tipos. Con textos literales, limitas los valores permitidos (<a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types">Handbook: Unions</a>).</p>
+<pre>type Estado = "pendiente" | "pagado" | "cancelado";
+type Pedido = { id: number; estado: Estado };
+
+const a: Pedido = { id: 1, estado: "pagado" };    // ✓
+const b: Pedido = { id: 2, estado: "enviado" };   // ✗ Error: no está en la lista</pre>
+<p>Con <code>| undefined</code>, TS te obliga a comprobar antes de usar el valor:</p>
+<pre>const p = masBarato(lista);
+p.nombre;            // ✗ Error: p puede ser undefined
+if (p) { p.nombre; } // ✓ ya comprobaste</pre>
+<p>Este error evita el clásico "undefined is not an object" que rompe webs en producción.</p>
+
+<h2>Tu turno (escribe, no leas)</h2>
+<p>En el <a href="https://www.typescriptlang.org/play">Playground</a>:</p>
+<ol>
+<li>Define <code>Estado</code> y <code>Pedido</code> (con <code>total: number</code>).</li>
+<li>Escribe <code>function pagados(lista: Pedido[]): Pedido[]</code> con <code>filter</code>.</li>
+<li>Escribe <code>function ingresos(lista: Pedido[]): number</code> que sume el total de los pagados (combina <code>filter</code> y <code>reduce</code>).</li>
+<li>Escribe <code>function buscar(lista: Pedido[], id: number): Pedido | undefined</code> y úsala <em>sin</em> comprobar. Lee el error y arréglalo con <code>if</code>.</li>
+</ol>
+
+<h2>Comprueba</h2>
+<p>1. ¿Qué tipo devuelve <code>find</code> en una lista de pedidos?</p>
+<div class="quiz" data-correct="1" data-why="Si ninguno cumple, find devuelve undefined."><button>siempre un Pedido</button><button>Pedido o undefined</button><button>una lista de Pedidos</button></div>
+<p>2. ¿Qué pasa con <code>estado: "enviado"</code> si <code>Estado</code> no lo incluye?</p>
+<div class="quiz" data-correct="0" data-why="Los literales de la unión son los únicos valores permitidos."><button>TS marca error</button><button>TS lo acepta</button><button>TS lo convierte</button></div>
+<p>3. ¿Para qué sirve <code>reduce</code>?</p>
+<div class="quiz" data-correct="2" data-why="reduce combina todos los elementos en un único resultado."><button>ordenar los datos</button><button>borrar los datos</button><button>juntar en un valor</button></div>
+
+<h2>Lee a continuación</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html">Handbook: Narrowing</a> (solo la parte de "truthiness narrowing") y <a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types">Unions</a>.</p>
+<p class="muted">¿Algo no está claro? Pregúntale al agente, es tu profesor.</p>
+<script src="../assets/quiz.js"></script></html>

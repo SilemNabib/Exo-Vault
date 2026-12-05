@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lección 2: const, let y funciones</title><link rel="stylesheet" href="../assets/course.css">
+<h1>Lección 2: Tu primera función con tipos</h1>
+<p class="muted">Misión: entregar proyectos freelance con TS. Una web de cliente es, sobre todo, funciones que reciben datos y devuelven algo. Antes: <a href="0001-valores-y-tipos.html">Lección 1</a>. Resumen: <a href="../reference/tipos-basicos.html">referencia de tipos</a>.</p>
+<h2>const y let</h2>
+<p><code>const</code> guarda un valor que no cambiará; <code>let</code>, uno que sí. Usa <code>const</code> por defecto (<a href="https://javascript.info/variables">javascript.info</a>).</p>
+<pre>const iva = 0.21;
+let total = 100;
+total = 150;    // ✓ let se puede reasignar
+iva = 0.10;     // ✗ Error: const no se reasigna</pre>
+<h2>Funciones con tipos</h2>
+<p>Una función recibe <em>parámetros</em> y devuelve un resultado. En TS tipas ambos:</p>
+<pre>function conIva(precio: number): number {
+  return precio * 1.21;
+}
+conIva(100);     // ✓ 121
+conIva("100");   // ✗ Error: string no es number</pre>
+<p><strong>Tu turno:</strong> en el <a href="https://www.typescriptlang.org/play">Playground</a>, escribe <code>saludar(nombre: string): string</code> que devuelva <code>"Hola, " + nombre</code>. Llámala con un número y observa el error.</p>
+<h2>Practica (recuerda, no adivines)</h2>
+<p>1. ¿Qué palabra usas para un valor que nunca cambia?</p>
+<div class="quiz" data-correct="1" data-why="const impide reasignar el valor."><button>let (variable)</button><button>const (constante)</button><button>number (número)</button></div>
+<p>2. En <code>function f(x: number): string</code>, ¿qué devuelve?</p>
+<div class="quiz" data-correct="2" data-why="El tipo tras los paréntesis es el del resultado."><button>un número</button><button>un lógico</button><button>un texto</button></div>
+<p>3. ¿Qué llamada falla con <code>conIva(precio: number)</code>?</p>
+<div class="quiz" data-correct="0" data-why="Se esperaba un number y se pasó un string."><button>conIva("50")</button><button>conIva(50)</button><button>conIva(0.5)</button></div>
+<h2>Lee a continuación</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html">Handbook: More on Functions</a> (solo el inicio) y <a href="https://javascript.info/function-basics">javascript.info: Functions</a>.</p>
+<p class="muted">¿Algo no está claro? Pregúntale al agente, es tu profesor.</p>
+<script src="../assets/quiz.js"></script></html>

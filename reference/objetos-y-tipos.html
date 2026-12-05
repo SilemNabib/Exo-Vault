@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referencia: objetos, arrays y type</title><link rel="stylesheet" href="../assets/course.css">
+<h1>Objetos, arrays y <code>type</code></h1>
+<pre>type Producto = { nombre: string; precio: number; enStock?: boolean };
+const p: Producto = { nombre: "Camisa", precio: 25 };
+const lista: Producto[] = [p];
+lista.map(x => x.precio);          // number[]
+lista.filter(x => x.precio > 20);  // Producto[]
+lista.length;  lista[0];</pre>
+<h2>Uniones y funciones con objetos</h2>
+<pre>type Estado = "pendiente" | "pagado" | "cancelado";
+items.reduce((s, p) =&gt; s + p.precio, 0);  // suma
+items.find(p =&gt; p.id === 3);              // Producto | undefined
+if (x) { x.nombre; }                      // comprobar antes de usar</pre>
+<p class="muted">Origen: <a href="../lessons/0004-funciones-con-objetos-y-uniones.html">Lección 4</a>.</p>
+<p class="muted">Origen: <a href="../lessons/0003-objetos-arrays-y-tipos-propios.html">Lección 3</a>. Fuente: <a href="https://www.typescriptlang.org/docs/handbook/2/objects.html">Handbook: Object Types</a>. Anterior: <a href="tipos-basicos.html">tipos básicos</a>.</p></html>

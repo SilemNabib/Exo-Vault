@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lección 3: objetos, arrays y tipos propios</title><link rel="stylesheet" href="../assets/course.css">
+<h1>Lección 3: Describe tus datos con un tipo propio</h1>
+<p class="muted">Misión: entregar webs a clientes. Los datos reales (un cliente, un producto, una reserva) son <em>objetos</em> en <em>listas</em>. Antes: <a href="0002-const-let-y-funciones.html">Lección 2</a>. Resumen: <a href="../reference/objetos-y-tipos.html">referencia</a>.</p>
+
+<h2>Objetos y <code>type</code></h2>
+<p>Un objeto agrupa datos con nombre. Con <code>type</code> le das un nombre a su forma, y TS vigila que la respetes (<a href="https://www.typescriptlang.org/docs/handbook/2/objects.html">Handbook: Object Types</a>).</p>
+<pre>type Producto = {
+  nombre: string;
+  precio: number;
+  enStock?: boolean;   // ? = opcional
+};
+
+const p: Producto = { nombre: "Camisa", precio: 25 };
+p.precio;            // ✓ 25
+p.color;             // ✗ Error: 'color' no existe en Producto
+const q: Producto = { nombre: "Gorra" };  // ✗ Error: falta 'precio'</pre>
+
+<h2>Arrays</h2>
+<p>Una lista de cosas del mismo tipo se escribe <code>Tipo[]</code> (<a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays">Handbook</a>).</p>
+<pre>const catalogo: Producto[] = [
+  { nombre: "Camisa", precio: 25 },
+  { nombre: "Gorra", precio: 12 },
+];
+catalogo.length;                      // 2
+catalogo[0].nombre;                   // "Camisa"
+catalogo.map(p => p.precio);          // [25, 12]
+catalogo.filter(p => p.precio > 20);  // solo la camisa</pre>
+<p><code>map</code> transforma cada elemento; <code>filter</code> se queda con los que cumplen la condición (<a href="https://javascript.info/array-methods">javascript.info</a>).</p>
+
+<h2>Tu turno (escribe, no leas)</h2>
+<p>En el <a href="https://www.typescriptlang.org/play">Playground</a>:</p>
+<ol>
+<li>Crea <code>type Cliente</code> con <code>nombre: string</code>, <code>edad: number</code> y <code>email?: string</code>.</li>
+<li>Crea un array <code>Cliente[]</code> con 3 clientes (uno sin email).</li>
+<li>Escribe <code>function nombres(lista: Cliente[]): string[]</code> que devuelva solo los nombres, usando <code>map</code>.</li>
+<li>Provoca a propósito 2 errores: una propiedad inventada y una que falte. Lee el mensaje de cada uno.</li>
+</ol>
+
+<h2>Comprueba</h2>
+<p>1. ¿Qué significa <code>email?: string</code>?</p>
+<div class="quiz" data-correct="2" data-why="El ? hace la propiedad opcional: puede no estar."><button>debe ser texto</button><button>nunca puede existir</button><button>puede no existir</button></div>
+<p>2. ¿Cuál es el tipo de <code>catalogo.map(p =&gt; p.precio)</code>?</p>
+<div class="quiz" data-correct="0" data-why="map devuelve una lista de lo que retorna la función: number[]."><button>lista de números</button><button>lista de textos</button><button>un solo número</button></div>
+<p>3. ¿Qué hace <code>filter(p =&gt; p.precio &gt; 20)</code>?</p>
+<div class="quiz" data-correct="1" data-why="filter conserva solo los elementos que cumplen la condición."><button>suma los precios</button><button>conserva los cumplidores</button><button>ordena por precio</button></div>
+
+<h2>Lee a continuación</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html">Handbook: Object Types</a> (principio) y <a href="https://javascript.info/array-methods">javascript.info: Array methods</a> (map y filter).</p>
+<p class="muted">¿Algo no está claro? Pregúntale al agente, es tu profesor.</p>
+<script src="../assets/quiz.js"></script></html>

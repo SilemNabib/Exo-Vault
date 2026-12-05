@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "3b169b3acde6177e",
+        "id": "35dc552cb4fd6328",
         "type": "tabs",
         "children": [
           {
-            "id": "7bcb0938c2dd3e60",
+            "id": "b572553d93fe4a4a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Docker.md",
-                "mode": "preview",
+                "file": "BlackMouth/Sistemas/Cobros.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Docker"
+              "title": "Cobros"
             }
           }
         ]
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "a0e41ca945e209e4",
@@ -190,14 +189,27 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7bcb0938c2dd3e60",
+  "active": "b572553d93fe4a4a",
   "lastOpenFiles": [
+    "BlackMouth/Sistemas/Contenido-y-Redes.md",
+    "BlackMouth/Sistemas/Conoce-Mas.md",
+    "BlackMouth/Sistemas/Cobros.md",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.b2f10eade40c",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.9835cae4894f",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.2bfb306a57e0",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.fc97cf78648d",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.3d2ed9eb1212",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.d544293752d2",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.7540cf71fc9a",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.74b8d547d20e",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.9031724f9d91",
+    "BlackMouth/Sistemas/Cobros.md.tmp.8460.c249d6e33570",
+    "BlackMouth/Sistemas/Invitaciones.md",
+    "BlackMouth/Sistemas/Sitios-Web.md",
+    "BlackMouth/BlackMouth.md",
     "Docker.md",
-    "Untitled",
     "README.md",
     "Cursos/Fundamentos de Ingeniería de Datos/Log.md",
-    "FUNCIONALIDADES.md",
-    "Cursos/Fundamentos de Ingeniería de Datos",
-    "Cursos"
+    "FUNCIONALIDADES.md"
   ]
 }
