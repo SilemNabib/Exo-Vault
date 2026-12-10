@@ -1,0 +1,5 @@
+# Obsidian: estado de UI por dispositivo (genera conflictos)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/obsidian-git/data.json
+.trash/
