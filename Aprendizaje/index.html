@@ -1,0 +1,113 @@
+<title>Aprendizaje Exo-Vault</title>
+<meta name="claude:search" content="Índice privado de cursos generados con la skill teach. Cada tema muestra su misión, un recorrido de lecciones con su estado y enlaces a las lecciones interactivas con quiz y a las hojas de referencia. Parecido a un temario o syllabus de curso.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (estudio personal)
+   IDEA un temario de curso: cada tema es una ruta de estaciones (lecciones)
+   PICTURE la ruta de lecciones dibujada grande, con las completadas rellenas
+   COLOUR blanco, tinta casi negra, azul TypeScript #3178c6, verde de completado
+   TYPE Inter Tight + Inter
+   LAYOUT banda azul con título y la ruta; debajo, lecciones y referencias en dos columnas (una en móvil) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#121820,#e8edf3);--mut:light-dark(#566170,#9aa6b4);--blue:#3178c6;--band:light-dark(#3178c6,#17324f);--onband:#ffffff;--line:light-dark(#dde3ea,#26313d);--card:light-dark(#f5f8fb,#151c25);--ok:light-dark(#16803c,#3fbf6a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--band);color:var(--onband);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,48px);font-weight:700}
+.lead{margin:.6rem 0 0;max-width:60ch;opacity:.9}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.4rem}
+.tabs a{color:var(--onband);text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.tabs a[aria-current]{background:#fff;color:#123}
+.topic h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+.mission{color:var(--mut);margin:.5rem 0 1.5rem;max-width:68ch}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0 0 2rem;padding:0;list-style:none}
+.track li{position:relative;padding-top:52px;text-align:center;font-size:14px}
+.track li::before{content:"";position:absolute;top:21px;left:0;right:0;height:4px;background:var(--line)}
+.track li:first-child::before{left:50%}
+.track li:last-child::before{right:50%}
+.track li.done::before{background:var(--ok)}
+.track a{color:inherit;text-decoration:none;display:block;padding:0 4px}
+.dot{position:absolute;top:0;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 18px "Inter Tight",sans-serif;background:var(--bg);border:3px solid var(--blue);color:var(--blue)}
+.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.next .dot{background:var(--blue);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 25%,transparent)}
+.track .t{display:block;font-weight:600;line-height:1.3}
+.track .s{display:block;color:var(--mut);font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+h3{font-size:20px;margin-bottom:.7rem}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list a{display:flex;gap:14px;align-items:center;padding:14px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.list a:hover,.list a:focus-visible{border-color:var(--blue)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.done .num{background:var(--ok);color:#fff}
+.list .t{font-weight:600}
+.list .s{display:block;color:var(--mut);font-size:14px}
+.notes{margin-top:1.4rem;color:var(--mut);font-size:15px}
+.notes ul{padding-left:1.1rem;margin:.3rem 0 0}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.track{grid-auto-flow:row;grid-auto-columns:auto}.track li{padding:6px 0 18px 62px;text-align:left;min-height:64px}.track li::before{top:0;bottom:0;left:21px;right:auto;width:4px;height:auto}.track li:first-child::before{top:23px;left:21px}.track li:last-child::before{bottom:auto;height:23px;right:auto}.dot{left:0;transform:none}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Aprendizaje</h1>
+    <p class="lead">Cursos generados con la skill teach en Exo-Vault. Toca una lección para abrirla; los quizzes funcionan dentro de la página.</p>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main id="topics"></main>
+
+<footer class="band"><div class="wrap">Copia privada de <code>Aprendizaje/</code> del vault. Se actualiza cada vez que /teach genera una lección nueva.</div></footer>
+
+<script>
+{
+// Para añadir una lección: agrega una entrada en "lessons" y, si ya se completó, ponle done:true.
+const TOPICS = [
+  {
+    id: "typescript",
+    name: "TypeScript",
+    dir: "TypeScript",
+    mission: "Entregar proyectos web como freelance/agencia con TypeScript en unos 3 meses, partiendo de cero, con 1–2 h al día.",
+    lessons: [
+      {file: "lessons/0001-valores-y-tipos.html", title: "Valores y tipos", sub: "Todo valor tiene un tipo", done: true},
+      {file: "lessons/0002-const-let-y-funciones.html", title: "const, let y funciones", sub: "Variables y funciones tipadas", done: true},
+      {file: "lessons/0003-objetos-arrays-y-tipos-propios.html", title: "Objetos, arrays y tipos propios", sub: "Modelar datos con type"},
+      {file: "lessons/0004-funciones-con-objetos-y-uniones.html", title: "Funciones con objetos y uniones", sub: "Uniones y narrowing"}
+    ],
+    refs: [
+      {file: "reference/tipos-basicos.html", title: "Tipos básicos", sub: "Lecciones 1–2"},
+      {file: "reference/objetos-y-tipos.html", title: "Objetos, arrays y type", sub: "Lecciones 3–4"}
+    ],
+    notes: ["Ritmo: subir dificultad, más código escrito en el Playground y menos teoría."]
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("tabs").innerHTML = TOPICS.map((t, i) =>
+  `<a href="#${t.id}"${i === 0 ? " aria-current=page" : ""}>${esc(t.name)}</a>`).join("");
+
+document.getElementById("topics").innerHTML = TOPICS.map(t => {
+  const nextIdx = t.lessons.findIndex(l => !l.done);
+  const doneN = t.lessons.filter(l => l.done).length;
+  const cls = (l, i) => l.done ? "done" : i === nextIdx ? "next" : "";
+  const href = f => `${encodeURI(t.dir)}/${f}`;
+  return `<section class="band topic" id="${t.id}"><div class="wrap">
+    <h2>${esc(t.name)}: ${doneN} de ${t.lessons.length} lecciones completadas</h2>
+    <p class="mission">${esc(t.mission)}</p>
+    <ol class="track">${t.lessons.map((l, i) => `<li class="${cls(l, i)}"><a href="${href(l.file)}"><span class="dot">${l.done ? "✓" : i + 1}</span><span class="t">${esc(l.title)}</span><span class="s">${l.done ? "Completada" : i === nextIdx ? "Siguiente" : "Pendiente"}</span></a></li>`).join("")}</ol>
+    <div class="cols">
+      <div><h3>Lecciones</h3><ul class="list">${t.lessons.map((l, i) => `<li class="${cls(l, i)}"><a href="${href(l.file)}"><span class="num">${i + 1}</span><span><span class="t">${esc(l.title)}</span><span class="s">${esc(l.sub)}</span></span></a></li>`).join("")}</ul></div>
+      <div><h3>Referencia</h3><ul class="list">${t.refs.map(r => `<li><a href="${href(r.file)}"><span><span class="t">${esc(r.title)}</span><span class="s">${esc(r.sub)}</span></span></a></li>`).join("")}</ul>
+      ${t.notes?.length ? `<div class="notes"><strong>Notas del profesor</strong><ul>${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}</div>
+    </div>
+  </div></section>`;
+}).join("");
+}
+</script>

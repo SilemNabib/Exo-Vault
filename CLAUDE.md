@@ -10,3 +10,15 @@ Cuando ejecutes `/teach`, trata `Aprendizaje/<tema>/` como el directorio de trab
 
 - Tema actual: `Aprendizaje/TypeScript/`.
 - Tema nuevo → crea `Aprendizaje/<Tema>/` y pregunta antes.
+
+### Índice privado (artifact)
+
+`Aprendizaje/index.html` es el índice para verlas desde el celular, publicado como artifact privado:
+https://claude.ai/artifact/GwcKnD3RuzWoddFoSqX5vt
+
+Después de crear o cambiar lecciones, referencias o el progreso con `/teach`:
+1. Actualiza el array `TOPICS` de `Aprendizaje/index.html` (lección nueva, `done: true` al completarla, tema nuevo).
+2. Republica con la herramienta Artifact: `file_path` = `Aprendizaje/index.html`, `url` = el enlace de arriba,
+   `root` = `Aprendizaje`, y en `files` cada archivo de `<Tema>/lessons/`, `<Tema>/reference/` y `<Tema>/assets/`
+   con su misma ruta relativa (p. ej. `"TypeScript/lessons/0005-x.html": "TypeScript/lessons/0005-x.html"`).
+   Nunca publiques sin `url`: crearía otro enlace.
